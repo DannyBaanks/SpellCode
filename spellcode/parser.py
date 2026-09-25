@@ -11,7 +11,10 @@ Formato de un programa:
 """
 from __future__ import annotations
 
-from .spells import OP_LOOP_END, OP_LOOP_START, resolve
+try:
+    from .spells import OP_LOOP_END, OP_LOOP_START, resolve
+except ImportError:
+    from spells import OP_LOOP_END, OP_LOOP_START, resolve
 
 
 class SpellCodeParseError(Exception):
@@ -72,7 +75,10 @@ def precompute_jumps(tokens: list[str]) -> tuple[list[int], list[int]]:
       - break_table[i]: índice del Finite que cierra el bucle más interno
         que contiene la posición i (para Stupefy). -1 si no hay bucle.
     """
-    from .spells import SPELL_TABLE
+    try:
+        from .spells import SPELL_TABLE
+    except ImportError:
+        from spells import SPELL_TABLE
 
     jump_table = [-1] * len(tokens)
     break_table = [-1] * len(tokens)
